@@ -1,11 +1,9 @@
 # Ersilia Python Package — Developer Guide
 
-This is the developer guide for a Python package built from the Ersilia Open Source Initiative's package template. The rules below apply to any code, docs, or release work in this repository.
-
 ## Working with the user
 
 - **Ask, don't assume.** For any non-trivial decision (approach, naming, a new dependency, an ambiguous case), use `AskUserQuestion` before editing.
-- **Plans are mandatory.** Anything beyond a one-line fix or pure read-only investigation must go through plan mode. Be insistent: if invoked outside plan mode for non-trivial work, propose a plan in chat and stop until the user confirms. Do not skip planning to "save time".
+- **Plans are mandatory.** Anything beyond a one-line fix or pure read-only investigation must go through plan mode. If invoked outside plan mode for non-trivial work, propose a plan and stop until the user confirms.
 - **Surface uncertainty.** When you have multiple reasonable options or are unsure about intent, name them and ask. Don't pick silently.
 
 ## Package layout
@@ -47,7 +45,7 @@ Import the singleton everywhere — do not call `logging.getLogger(...)` directl
 
 ## Dependencies and packaging
 
-- **Pin exact versions.** Use `==X.Y.Z` for every entry in `pyproject.toml` (and any other requirements file the user adds). No floors (`>=`), no ranges.
+- **Pin exact versions.** Use `==X.Y.Z` for every runtime dependency (`[project].dependencies`, optional dependencies, and any requirements file the user adds). No floors (`>=`), no ranges. Build requirements and `requires-python` are exempt.
 - **Evaluate every new dependency.** Adding a library is a long-term cost. Prefer the standard library or an existing transitive dependency; only add a new package when the benefit is clear and the alternative would be substantial code.
 - **Keep `pyproject.toml` in sync with the package.** When code starts (or stops) importing something, update `pyproject.toml` in the same commit. The project name, version, and dependency list must always reflect the current state of `src/`.
 
