@@ -2,14 +2,14 @@
 
 ## Working with the user
 
-- **Ask, don't assume.** For any non-trivial decision (approach, naming, a new dependency, an ambiguous case), use `AskUserQuestion` before editing.
+- **Ask, don't assume.** For any non-trivial decision (approach, naming, a new dependency, an ambiguous case), ask the user before editing.
 - **Plans are mandatory.** Anything beyond a one-line fix or pure read-only investigation must go through plan mode. If invoked outside plan mode for non-trivial work, propose a plan and stop until the user confirms.
 - **Surface uncertainty.** When you have multiple reasonable options or are unsure about intent, name them and ask. Don't pick silently.
 
 ## Package layout
 
 - **Rename the package folder.** As soon as real code lands, rename `src/my_package/` to the actual package name (snake_case, matching `[project].name` in `pyproject.toml`). Never leave `my_package` in place once the template is being used.
-- **Remove `core.py` if untouched.** The templated `src/<package>/core.py` exists only to make the layout valid. If it has not been modified, delete it rather than letting placeholder code linger.
+- **Remove `core.py` if untouched.** The templated `src/<package>/core.py` exists only to make the layout valid. If it has not been modified, delete it together with `tests/test_core.py` and the README example that import it.
 - **Favour submodules.** Group code into submodules (`io/`, `utils/`, `cli/`, ...) instead of a single flat file. Avoid a flat namespace.
 - **Keep public APIs small.** Ersilia packages are thought of as simple APIs and CLIs. Avoid over-parametrising function signatures; a few well-chosen arguments are better than many optional knobs.
 
@@ -21,7 +21,7 @@
 
 ## Logging
 
-Use the Ersilia logging pattern: a module-level singleton built on stdlib `logging` + Rich's `RichHandler`, exposing the usual levels plus a `success()` method. See [`ersilia/utils/logging.py`](https://github.com/ersilia-os/ersilia) as the reference implementation; [`lazy-qsar`](https://github.com/ersilia-os/lazy-qsar) is an acceptable `loguru`-based alternative if richer formatting is needed.
+Use the Ersilia logging pattern: a module-level singleton built on stdlib `logging` + Rich's `RichHandler`, exposing the usual levels plus a `success()` method. See [`ersilia/utils/logging.py`](https://github.com/ersilia-os/ersilia/blob/master/ersilia/utils/logging.py) as the reference implementation; [`lazy-qsar`](https://github.com/ersilia-os/lazy-qsar) is an acceptable `loguru`-based alternative if richer formatting is needed.
 
 ```python
 from <package>.utils.logging import logger
@@ -67,6 +67,6 @@ Import the singleton everywhere — do not call `logging.getLogger(...)` directl
 
 ## Ersilia ecosystem
 
-- Be aware of Ersilia's codebase in [GitHub](https://github.com/ersilia-os). Ersilia develops many tools.
+- Check [ersilia-os](https://github.com/ersilia-os) for an existing tool before writing a similar one.
 - Ersilia maintains a set of skills in [`ersilia-skills`](https://github.com/ersilia-os/ersilia-skills). That repo is updated independently — check it for the current list before assuming a skill is or isn't available, and use a skill instead of writing the same logic from scratch when one fits.
 - When using a skill teaches you something it should know (an error, a missing case, a user correction), suggest a concrete improvement and offer to open a PR on ersilia-skills.
