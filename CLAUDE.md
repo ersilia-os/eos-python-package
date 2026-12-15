@@ -62,8 +62,8 @@ Import the singleton everywhere — do not call `logging.getLogger(...)` directl
 
 ## Versioning and releases
 
-- **Semantic versioning only.** Versions are `vMAJOR.MINOR.PATCH` (e.g. `v0.1.0`). Do not use date-based, build-number, or other schemes.
-- **PyPI releases via GitHub Actions.** When the user is ready to publish to PyPI, add a GitHub Action that triggers on release (not on every push). The git tag, GitHub release name, and `[project].version` in `pyproject.toml` must all match — release is blocked otherwise.
+- **Semantic versioning only.** Versions are `MAJOR.MINOR.PATCH`: `[project].version` in `pyproject.toml` holds the bare number (`0.1.0`); the git tag and GitHub release name add a `v` (`v0.1.0`). Do not use date-based, build-number, or other schemes.
+- **PyPI releases via GitHub Actions.** When the user is ready to publish to PyPI, add a GitHub Action that triggers on release (not on every push). The git tag and GitHub release name must equal `v` + `[project].version`; make the Action fail when they differ.
 
 ## Ersilia ecosystem
 
