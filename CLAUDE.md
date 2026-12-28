@@ -21,7 +21,7 @@
 
 ## Logging
 
-Use the Ersilia logging pattern: a module-level singleton built on stdlib `logging` + Rich's `RichHandler`, exposing the usual levels plus a `success()` method. See [`ersilia/utils/logging.py`](https://github.com/ersilia-os/ersilia/blob/master/ersilia/utils/logging.py) as the reference implementation; [`lazy-qsar`](https://github.com/ersilia-os/lazy-qsar) is an acceptable `loguru`-based alternative if richer formatting is needed.
+Use the Ersilia logging pattern: a module-level singleton built on stdlib `logging` + Rich's `RichHandler`, exposing the usual levels plus a `success()` method. See [`ersilia/utils/logging.py`](https://github.com/ersilia-os/ersilia/blob/master/ersilia/utils/logging.py) as the reference implementation.
 
 ```python
 from <package>.utils.logging import logger
